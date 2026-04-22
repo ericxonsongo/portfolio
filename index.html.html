@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eric Mokaya Onsongo — IT Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1318;
+    --surface2: #111820;
+    --accent: #00e5ff;
+    --accent2: #ff4d6d;
+    --accent3: #a8ff3e;
+    --text: #e8edf2;
+    --muted: #5a6a7a;
+    --border: #1e2d3d;
+    --glow: 0 0 30px rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s ease, opacity 0.25s;
+    opacity: 0.4;
+    mix-blend-mode: difference;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    cursor: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 .name-line {
+    display: block;
+    color: var(--text);
+  }
+
+  .hero h1 .role-line {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--muted);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,229,255,0.3);
+  }
+
+  .btn-ghost {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+  /* HERO DECORATIVE */
+  .hero-orb {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-orb2 {
+    position: absolute;
+    right: 200px;
+    top: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(255,77,109,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite reverse;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {}
+  .stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    font-family: 'Space Mono', monospace;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .skill-card:hover { background: var(--surface2); }
+  .skill-card:hover::before { height: 100%; }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    max-width: 900px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding-left: 3rem;
+    padding-bottom: 3.5rem;
+    position: relative;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card:hover { background: var(--surface2); }
+
+  .project-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--border);
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .project-card:hover .project-num { color: var(--accent); }
+
+  .project-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-stack {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .project-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .project-link:hover { opacity: 0.7; }
+
+  .project-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.7rem;
+    background: rgba(168,255,62,0.1);
+    color: var(--accent3);
+    border: 1px solid rgba(168,255,62,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .form-input, .form-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    cursor: none;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { height: 140px; }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-info p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-link-item:hover {
+    border-color: var(--accent);
+    background: rgba(0,229,255,0.03);
+  }
+
+  .link-icon { font-size: 1.2rem; }
+
+  .link-text {
+    flex: 1;
+  }
+
+  .link-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .link-value { font-size: 0.95rem; font-weight: 600; }
+
+  .link-arrow {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .contact-link-item:hover .link-arrow { color: var(--accent); transform: translateX(4px); }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  footer .footer-accent { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+    50% { transform: translateY(-50%) scale(1.05); opacity: 0.7; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">EMO_PORTFOLIO</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Open to Opportunities &mdash; 2025</div>
+    <h1>
+      <span class="name-line">Eric Mokaya</span>
+      <span class="role-line">Onsongo</span>
+      <span class="role-line" style="-webkit-text-stroke: 1px rgba(0,229,255,0.4)">IT Professional</span>
+    </h1>
+    <p class="hero-desc">
+      Versatile IT and electrical engineering professional with 15+ years of hands-on experience spanning power systems, networking, technical support, and large-scale field operations. Currently completing a BSc. in Information Technology at JKUAT.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">15+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Employers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">7+</div>
+        <div class="stat-label">Yrs Kenya Power</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">BSc.</div>
+        <div class="stat-label">IT — JKUAT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-tag">Expertise</div>
+    <h2 class="section-title">Technical Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <span class="skill-icon">⚡</span>
+      <div class="skill-name">Electrical & Electronic Engineering</div>
+      <div class="skill-desc">Diploma-level expertise in electronics and electrical systems including repair, installation, and power supply troubleshooting.</div>
+      <div class="skill-tags">
+        <span class="tag">Electronics</span>
+        <span class="tag">Power Systems</span>
+        <span class="tag">PID Control</span>
+        <span class="tag">Motor Rewinding</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-name">Networking</div>
+      <div class="skill-desc">Cisco networking fundamentals with experience configuring printers, scanners, and multifunctional devices in networked environments.</div>
+      <div class="skill-tags">
+        <span class="tag">Cisco</span>
+        <span class="tag">Network Config</span>
+        <span class="tag">LAN Setup</span>
+        <span class="tag">Troubleshooting</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">🔌</span>
+      <div class="skill-name">Power Metering & Field Ops</div>
+      <div class="skill-desc">7+ years managing meter reading operations and large power accounts at Kenya Power, including billing, revenue protection, and field anomaly resolution.</div>
+      <div class="skill-tags">
+        <span class="tag">Meter Reading</span>
+        <span class="tag">Revenue Protection</span>
+        <span class="tag">Large Power</span>
+        <span class="tag">Billing</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">🖨️</span>
+      <div class="skill-name">IT Hardware & Peripherals</div>
+      <div class="skill-desc">Hands-on repair and maintenance of Kyocera multifunctional products (MFPs), plus sales of consumables and renewal of service contracts.</div>
+      <div class="skill-tags">
+        <span class="tag">Kyocera MFP</span>
+        <span class="tag">Printer Repair</span>
+        <span class="tag">Scanner Config</span>
+        <span class="tag">Fax Systems</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">🎛️</span>
+      <div class="skill-name">Process Instrumentation</div>
+      <div class="skill-desc">Industrial experience configuring, calibrating, and maintaining process instruments and ink-jet coders from attachment at South Nyanza Sugar Company.</div>
+      <div class="skill-tags">
+        <span class="tag">Calibration</span>
+        <span class="tag">Ink-jet Coders</span>
+        <span class="tag">PID Loops</span>
+        <span class="tag">Closed Loop Control</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">💻</span>
+      <div class="skill-name">Computer Studies & AutoCAD</div>
+      <div class="skill-desc">Distinction in computer studies, AutoCAD design training, and currently pursuing a BSc. in Information Technology at JKUAT (2022–2025).</div>
+      <div class="skill-tags">
+        <span class="tag">AutoCAD</span>
+        <span class="tag">MS Office</span>
+        <span class="tag">IT Fundamentals</span>
+        <span class="tag">JKUAT BSc. IT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-tag">Career</div>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">2019 — Present</div>
+      <div class="timeline-role">Large Power Officer</div>
+      <div class="timeline-company">Kenya Power</div>
+      <div class="timeline-desc">Managing the full lifecycle of large power accounts — contracting, new connection meter installation, billing, and revenue collection. Responsible for large power inspection and revenue protection, resolution of field anomalies through meter replacement and account debiting, and resolution of alarm events.</div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">2012 — 2019</div>
+      <div class="timeline-role">Meter Reading Supervisor</div>
+      <div class="timeline-company">Kenya Power</div>
+      <div class="timeline-desc">Supervised meter reading operations to ensure all meters were read on schedule. Maintained up-to-date zero-consumption and consecutive estimates reports. Resolved field anomalies and ensured all itineraries were completed within each reading cycle, adhering strictly to the meter reading calendar.</div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">2010 — 2012</div>
+      <div class="timeline-role">Service Technician</div>
+      <div class="timeline-company">MFI Office Solutions</div>
+      <div class="timeline-desc">Repaired and maintained Kyocera brand multifunctional products. Configured scanners, printers, and fax machines in networked environments. Managed consumables sales and renewals of service contracts with clients.</div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Mar 2009 — Oct 2009</div>
+      <div class="timeline-role">Electronics Trainee</div>
+      <div class="timeline-company">Chriscom Electronics</div>
+      <div class="timeline-desc">Gained practical experience installing electronic equipment, repairing electronic and electrical appliances, and troubleshooting power supply faults.</div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-period">Sep 2006 — Nov 2006</div>
+      <div class="timeline-role">Industrial Attachment — Instrumentation</div>
+      <div class="timeline-company">South Nyanza Sugar Company</div>
+      <div class="timeline-desc">Configured process instruments, serviced and maintained ink-jet coders, calibrated instruments, performed motor rewinding, and worked with closed-loop PID sequence control systems.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-tag">Qualifications</div>
+    <h2 class="section-title">Education & Certifications</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-num">01</div>
+      <div class="project-title">BSc. Information Technology</div>
+      <div class="project-desc">Currently pursuing a Bachelor of Science in Information Technology at Jomo Kenyatta University of Agriculture and Technology (JKUAT), expected completion September 2025.</div>
+      <div class="project-footer">
+        <span class="project-stack">JKUAT · 2022 – 2025</span>
+        <span class="project-badge">In Progress</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">02</div>
+      <div class="project-title">Higher Diploma — Electrical Engineering</div>
+      <div class="project-desc">Stage One transcript in Electrical Engineering from Eldoret Polytechnic, building on a solid foundation in electronics and electrical systems theory.</div>
+      <div class="project-footer">
+        <span class="project-stack">Eldoret Polytechnic · 2011</span>
+        <span class="project-badge">Completed</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">03</div>
+      <div class="project-title">Diploma in Electronic Engineering</div>
+      <div class="project-desc">Graduated with CREDIT pass from Gusii Institute of Technology, gaining deep grounding in electronic circuits, systems, and applied engineering practice.</div>
+      <div class="project-footer">
+        <span class="project-stack">Gusii Institute of Technology · 2007</span>
+        <span class="project-badge">Credit Pass</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">04</div>
+      <div class="project-title">Cisco Networking · AutoCAD · Computer Studies</div>
+      <div class="project-desc">Completed Cisco Networking Module 1 (KCCT Mbagathi), AutoCAD Design (St. Ann's College, Kisii), and Computer Studies with a DISTINCTION pass from Dawn to Dusk Computer College.</div>
+      <div class="project-footer">
+        <span class="project-stack">Cisco · AutoCAD · Computers</span>
+        <span class="project-badge">Distinction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's Work Together</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <p>
+        I'm open to IT roles, field engineering positions, and technical consulting work. With a strong background spanning power utilities, electronics, and IT systems, I bring both hands-on and operational expertise. Let's connect.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:ericmokaya@yahoo.com" class="contact-link-item">
+          <span class="link-icon">✉️</span>
+          <div class="link-text">
+            <div class="link-label">Email</div>
+            <div class="link-value">ericmokaya@yahoo.com</div>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+        <a href="mailto:ericxonsongo@gmail.com" class="contact-link-item">
+          <span class="link-icon">📧</span>
+          <div class="link-text">
+            <div class="link-label">Gmail</div>
+            <div class="link-value">ericxonsongo@gmail.com</div>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+        <a href="tel:+254724556823" class="contact-link-item">
+          <span class="link-icon">📱</span>
+          <div class="link-text">
+            <div class="link-label">Phone</div>
+            <div class="link-value">+254 724 556 823</div>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/eric-onsongo-aa2a6a105" class="contact-link-item">
+          <span class="link-icon">💼</span>
+          <div class="link-text">
+            <div class="link-label">LinkedIn</div>
+            <div class="link-value">linkedin.com/in/eric-onsongo-aa2a6a105</div>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="fade-in">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; border:none; font-family: 'Space Mono', monospace;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span class="footer-accent">Eric Mokaya Onsongo</span>. All rights reserved.</p>
+  <p>Built with <span class="footer-accent">precision</span> &amp; passion.</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => {
+    tx = e.clientX; ty = e.clientY;
+    cursor.style.transform = `translate(${tx - 6}px, ${ty - 6}px)`;
+  });
+
+  function animateTrail() {
+    cx += (tx - cx) * 0.15;
+    cy += (ty - cy) * 0.15;
+    trail.style.transform = `translate(${cx - 18}px, ${cy - 18}px)`;
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  document.querySelectorAll('a, button, .skill-card, .project-card, .contact-link-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; trail.style.opacity = '0.8'; });
+    el.addEventListener('mouseleave', () => { trail.style.opacity = '0.4'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = 'var(--accent3)';
+    btn.style.color = 'var(--bg)';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.style.color = ''; e.target.reset(); }, 3000);
+  }
+
+  // Staggered timeline delays
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.15}s`;
+  });
+</script>
+</body>
+</html>
